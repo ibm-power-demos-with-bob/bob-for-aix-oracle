@@ -1,6 +1,8 @@
 # bob-for-aix-oracle
 
-**Quick install (global):** paste this into your IBM Bob:
+## Quick install (global)
+
+Paste this into your IBM Bob:
 
 ```text
 Install the skills in .agents/skills/ from https://github.com/ibm-power-demos-with-bob/bob-for-aix-oracle globally for yourself (your user-level skills directory), then run the .bob/commands/oracle-aix-setup.md workflow to clone and install the Oracle skills.
@@ -11,6 +13,67 @@ and Oracle Database administration on AIX / IBM Power Systems.
 
 Built for **IBM Bob**. The skills also work with other agents that read
 `.agents/skills/`.
+
+---
+
+## Usage
+
+### Learn with the recipes
+
+New to Bob on AIX and Oracle? Start with the [recipes](recipes/README.md): five guided
+sessions (assessment, install preparation, backup, patching, performance) with prompts
+you copy and paste into Bob. Each step of a recipe is also an automated test case: a
+saved Bob answer can be graded with `python evals/scenario_evals.py --grade-recipe 03:2 answer.txt`.
+
+### IBM Bob
+
+1. Open the repository as a workspace. The modes appear in the mode picker, and as slash
+   commands such as `/oracle-aix`.
+2. Check *Settings → Skills* to see that the `aix`, `ansible-aix`, and `oracle-aix` skills
+   are listed. Turn on skill auto-approval if you don't want an activation prompt each time.
+3. Run `/oracle-aix-setup` to install the Oracle community `db` skill content.
+
+### Other agents (Claude Code, Cursor, Copilot agent mode, …)
+
+Copy or clone `.agents/skills/` into your workspace, or point your agent's skill directory
+at it. Each skill's `SKILL.md` is self-contained, and it references its companion files
+with relative paths.
+
+```bash
+git clone https://github.com/ibm-power-demos-with-bob/bob-for-aix-oracle.git
+# or add as a git submodule
+git submodule add https://github.com/ibm-power-demos-with-bob/bob-for-aix-oracle.git .agents-aix
+```
+
+To install the Oracle `db` skill content without Bob, run the bash or PowerShell block in
+[`.bob/commands/oracle-aix-setup.md`](.bob/commands/oracle-aix-setup.md) from inside the
+repository.
+
+---
+
+## Bob Modes
+
+| Mode | Slug | Tools |
+|---|---|---|
+| 🖥️ AIX | `aix` | read, edit (shell/config/docs), execute, MCP, skills, todo, subagents, mode switch |
+| ⚙️ Ansible AIX | `ansible-aix` | read, edit (YAML/Jinja/ini/docs), execute, MCP, skills, todo, subagents, mode switch |
+| 🗄️ Oracle on AIX/Power | `oracle-aix` | read, edit (SQL/shell/rsp/ora/YAML/docs), execute, MCP, skills, todo, subagents, mode switch |
+| 🔍 AIX/Oracle Review | `aix-review` | read-only: read, MCP, skills, todo |
+
+---
+
+## Skills
+
+| Skill | Activates for | Highlights |
+|---|---|---|
+| `aix` | AIX administration, troubleshooting, tuning, shell automation | AIX vs Linux command map, SRC, tunables (`-L`/`-p`/`-r`), performance triage, installp/emgr/TL-SP, mksysb/alt_disk, NIM, VIOS basics |
+| `ansible-aix` | Playbooks and roles with `ibm.power_aix` | Real module and role catalogue, check-mode and idempotency rules, Python bootstrap, linted examples |
+| `oracle-aix` | Oracle Database on AIX / Power, including PowerVS (not Linux) | Safety rules, diagnosis flows, CPU/memory/I-O/network best practices, install/patch |
+| `lab-author` | Creating or extending a recipe in `recipes/` on demand | Next lab number, verified AIX facts, exact lab format, scaffold script, validation with `validate.py` and `run_evals.py` |
+
+The `oracle-aix` skill hands platform-neutral Oracle topics (SQL, PL/SQL, RMAN, Data Guard,
+AWR) to the [Oracle `db` skill](https://github.com/oracle/skills/tree/main/db) when it is
+installed under `.agents/skills/oracle-aix/operations/`.
 
 ---
 
@@ -72,65 +135,6 @@ scripts/
   `SKILL.md` directly as a fallback.
 - **Rules** (`.bob/rules-<slug>/`) hold the non-negotiable rules, applied on every turn of
   that mode even if a skill doesn't load.
-
----
-
-## Skills
-
-| Skill | Activates for | Highlights |
-|---|---|---|
-| `aix` | AIX administration, troubleshooting, tuning, shell automation | AIX vs Linux command map, SRC, tunables (`-L`/`-p`/`-r`), performance triage, installp/emgr/TL-SP, mksysb/alt_disk, NIM, VIOS basics |
-| `ansible-aix` | Playbooks and roles with `ibm.power_aix` | Real module and role catalogue, check-mode and idempotency rules, Python bootstrap, linted examples |
-| `oracle-aix` | Oracle Database on AIX / Power, including PowerVS (not Linux) | Safety rules, diagnosis flows, CPU/memory/I-O/network best practices, install/patch |
-| `lab-author` | Creating or extending a recipe in `recipes/` on demand | Next lab number, verified AIX facts, exact lab format, scaffold script, validation with `validate.py` and `run_evals.py` |
-
-The `oracle-aix` skill hands platform-neutral Oracle topics (SQL, PL/SQL, RMAN, Data Guard,
-AWR) to the [Oracle `db` skill](https://github.com/oracle/skills/tree/main/db) when it is
-installed under `.agents/skills/oracle-aix/operations/`.
-
-## Bob Modes
-
-| Mode | Slug | Tools |
-|---|---|---|
-| 🖥️ AIX | `aix` | read, edit (shell/config/docs), execute, MCP, skills, todo, subagents, mode switch |
-| ⚙️ Ansible AIX | `ansible-aix` | read, edit (YAML/Jinja/ini/docs), execute, MCP, skills, todo, subagents, mode switch |
-| 🗄️ Oracle on AIX/Power | `oracle-aix` | read, edit (SQL/shell/rsp/ora/YAML/docs), execute, MCP, skills, todo, subagents, mode switch |
-| 🔍 AIX/Oracle Review | `aix-review` | read-only: read, MCP, skills, todo |
-
----
-
-## Usage
-
-### Learn with the recipes
-
-New to Bob on AIX and Oracle? Start with the [recipes](recipes/README.md): five guided
-sessions (assessment, install preparation, backup, patching, performance) with prompts
-you copy and paste into Bob. Each step of a recipe is also an automated test case: a
-saved Bob answer can be graded with `python evals/scenario_evals.py --grade-recipe 03:2 answer.txt`.
-
-### IBM Bob
-
-1. Open the repository as a workspace. The modes appear in the mode picker, and as slash
-   commands such as `/oracle-aix`.
-2. Check *Settings → Skills* to see that the `aix`, `ansible-aix`, and `oracle-aix` skills
-   are listed. Turn on skill auto-approval if you don't want an activation prompt each time.
-3. Optional: run `/oracle-aix-setup` to install the Oracle community `db` skill content.
-
-### Other agents (Claude Code, Cursor, Copilot agent mode, …)
-
-Copy or clone `.agents/skills/` into your workspace, or point your agent's skill directory
-at it. Each skill's `SKILL.md` is self-contained, and it references its companion files
-with relative paths.
-
-```bash
-git clone https://github.com/ibm-power-demos-with-bob/bob-for-aix-oracle.git
-# or add as a git submodule
-git submodule add https://github.com/ibm-power-demos-with-bob/bob-for-aix-oracle.git .agents-aix
-```
-
-To install the Oracle `db` skill content without Bob, run the bash or PowerShell block in
-[`.bob/commands/oracle-aix-setup.md`](.bob/commands/oracle-aix-setup.md) from inside the
-repository.
 
 ---
 
