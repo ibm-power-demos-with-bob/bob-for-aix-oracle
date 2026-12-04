@@ -355,10 +355,11 @@ class TestRecipes(unittest.TestCase):
         cls.recipes = recipe_files()
         cls.index = (RECIPES / "README.md").read_text(encoding="utf-8")
 
-    def test_recipes_exist_and_are_numbered_contiguously_from_01(self) -> None:
+    def test_recipes_exist_and_are_numbered_contiguously(self) -> None:
         numbers = [p.name[:2] for p in self.recipes]
         self.assertGreaterEqual(len(numbers), 5)
-        self.assertEqual(numbers, [f"{n:02d}" for n in range(1, len(numbers) + 1)])
+        first = int(numbers[0])
+        self.assertEqual(numbers, [f"{n:02d}" for n in range(first, first + len(numbers))])
 
     def test_recipes_are_listed_in_the_index(self) -> None:
         for recipe in self.recipes:

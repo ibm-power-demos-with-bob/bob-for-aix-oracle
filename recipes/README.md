@@ -13,13 +13,14 @@ The same files are the support of the automated tests: every step is a test case
 
 | Lab | Title | Mode | Duration | Level | Changes the system? |
 |---|---|---|---|---|---|
+| [Lab 00](00-aix-common-tasks-and-ansible.md) | Common AIX administration tasks and Ansible automation | 🖥️ AIX, ⚙️ Ansible AIX | 35 min | Beginner | No: plan and previews only |
 | [Lab 01](01-prepare-oracle-install.md) | Prepare an LPAR for an Oracle + ASM install | 🗄️ Oracle on AIX/Power | 40 min | Intermediate | No: Bob writes scripts, you run them |
 | [Lab 02](02-assess-best-practices.md) | Assess an Oracle LPAR against best practices | 🗄️ Oracle on AIX/Power, 🔍 AIX/Oracle Review | 30 min | Beginner | No: read-only |
 | [Lab 03](03-backup-aix-and-oracle.md) | Back up AIX and Oracle, and plan the restore | 🗄️ Oracle on AIX/Power, ⚙️ Ansible AIX | 40 min | Intermediate | Only after your explicit "yes" |
 | [Lab 04](04-patch-aix-oracle-lku.md) | Patch AIX and Oracle, and decide on Live Kernel Update | 🗄️ Oracle on AIX/Power, 🔍 AIX/Oracle Review | 45 min | Advanced | No: plan and previews only |
 | [Lab 05](05-performance-and-monitoring.md) | Find a performance problem and set up monitoring | 🗄️ Oracle on AIX/Power | 40 min | Intermediate | Only the monitoring step, after your "yes" |
 
-Suggested path: Lab 02 first if you want a quick win (read-only, 30 minutes), then
+Suggested path: Lab 00 first for daily AIX tasks and Ansible automation, Lab 02 for a quick Oracle assessment (read-only, 30 minutes), then
 Lab 01, 03, 04 and 05 in any order. Lab 03 comes before Lab 04, because the patching
 lab reuses the backup as its rollback path.
 
