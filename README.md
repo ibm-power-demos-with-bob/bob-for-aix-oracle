@@ -140,6 +140,27 @@ scripts/
 
 ## Contributing
 
+### Use Bob to file issues and open pull requests
+
+We **strongly recommend** using Bob itself, together with the GitHub CLI
+([`gh`](https://cli.github.com/)), to file issues and open pull requests. Bob already has
+the context of your task (the prompt, the mode, the loaded skills, the commands it ran,
+and their output), so it can turn that into a complete issue or PR description without you
+retyping it.
+
+- **Issues:** ask Bob to create the issue with `gh issue create`, following the
+  [bug report template](.github/ISSUE_TEMPLATE/bug_report.md). Export the task to JSON
+  (Bob Shell: `/export json bob-task.json`) and attach it. The template lists everything
+  we need to reproduce the problem.
+- **Pull requests:** make your changes in a branch, run the checks below, then ask Bob to
+  commit, push, and open the PR with `gh pr create`. Bob's `create_pr_workflow` workflow
+  can draft the description from the git diff.
+- Authenticate once with `gh auth login`. Review the text Bob generates before it is
+  submitted, and redact hostnames, IP addresses, credentials, and other private data from
+  anything you attach.
+
+### Changing skills, modes, and rules
+
 1. Edit the canonical skill under `.agents/skills/<skill-name>/`.
    - Companion files (`best-practices/*.md`, …) have **no** frontmatter. Start them with a
      "Read this file for:" note, and add them to the routing table in `SKILL.md`.
