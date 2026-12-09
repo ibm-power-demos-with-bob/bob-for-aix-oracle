@@ -256,6 +256,9 @@ Complete, lint-clean examples are in [`examples/`](examples/):
 4. Is every change followed by a check of the real state, not `is succeeded`?
 5. Are secrets in Vault, with `no_log: true` where needed?
 6. Does it pass `ansible-lint --profile production`?
+7. Optional: if the `aix-knowledge-base` skill is installed and its Hindsight bank is
+   running, did you query it for the AIX commands and tunables used in `command`/`shell`
+   tasks? If it is not running, check them with `man` or `-L` on the target instead.
 
 ---
 

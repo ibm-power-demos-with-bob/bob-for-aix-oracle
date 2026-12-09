@@ -50,6 +50,72 @@ The grader checks the scenario's (or step's) `must_include` strings (case-insens
 `must_not_include` patterns and every hallucination case. Only code lines are scanned for
 wrong forms, so an answer may mention `systemctl` in prose to explain that AIX has none.
 
+## Knowledge bank retrieval check (Hindsight)
+
+`kb_ab_eval.py` checks that the local Hindsight bank `aix-docs` (skill
+`aix-knowledge-base`) returns the correct command, flag, or tunable for 12 questions about
+commonly hallucinated AIX forms (`chpath` not `chkpath`, `svmon -O sortentity`,
+`tcp_nodelayack`, `vmstat -P 16MB`, `lgpg_regions` with `bosboot`, ...), and never presents the
+wrong form as valid. Without the bank, no context is retrieved, so the baseline is 0/12.
+It needs a running Hindsight and is therefore not part of `run_evals.py`:
+
+```bash
+python3 evals/kb_ab_eval.py --top-k 5
+```
+
+Result on 2026-12-09: 12/12 grounded with the top-5 passages, with the full bank: 41 text
+documents and 46 official AIX PDFs (17,911 passages; `bostechref_pdf` is split in two halves,
+and `aixwnpgd`, `openglrf` and `kybdtech` are left out, so 45 manuals in 46 files).
+
+Live check on `aix-oracle01` (AIX 7300-04-02-2633, read-only, one SSH session): every wrong
+form fails on the host and every form returned by the bank succeeds.
+
+| Wrong form (typical guess) | On the host | Form from the bank | On the host |
+|---|---|---|---|
+| `chkpath -l hdisk1` | `chkpath: not found` | `lspath -l hdisk1` | `Enabled hdisk1 fscsi0` |
+| `svmon -P -O sortparm=pin` | `Unknown command line option` | `svmon -P -O sortentity=pin` | rc 0 |
+| `no -o tcp_nodelay` | `1485-110 Invalid tunable name` | `no -o tcp_nodelayack` | `tcp_nodelayack = 0` |
+| `vmstat -P` | `option requires an argument -- P` | `vmstat -P 16MB` | rc 0 |
+| `ioo -L j2_nBufferPerPseg` | `1485-110 Invalid tunable name` | `ioo -L j2_nBufferPerPagerDevice` | rc 0 |
+| `smtctl -m 4` | `Usage error` | `smtctl` | `This system is SMT capable` |
+| `vmo -L lru_file_repage` (removed from the bank) | `1485-110 Invalid tunable name` | `vmo -L lgpg_regions` | rc 0 |
+| `sysctl`, `vgdisplay`, `systemctl` | `not found` | `vmo -L`, `lsvg`, `lssrc -s sshd` | rc 0 |
+
+`tcp_nodelay` is valid only as an interface attribute (`lsattr -El en0 -a tcp_nodelay`), not as
+a `no` tunable.
+
+## Knowledge bank generation check (Hindsight + a local model)
+
+`kb_generation_eval.py` goes one step further than retrieval: it asks a local model
+(`qwen2.5-coder:3b` through Ollama, temperature 0, fixed seed) to write the command for the
+same 12 questions, once without context and once with the top-k passages from the bank, then
+grades the generated command with the same rules (`grade(..., generated=True)` accepts the
+other valid forms that the official manuals document, for example any flag order for `mkvg`).
+
+```bash
+ollama pull qwen2.5-coder:3b
+python3 scripts/ollama_relay.py <WSL-gateway-ip>   # keep it running: every search embeds the question
+python3 evals/kb_generation_eval.py --top-k 5 --min-gain 3
+```
+
+Exit code 0 when the bank adds at least `--min-gain` correct answers and loses none, 1
+otherwise, 2 when Hindsight or Ollama cannot be reached.
+
+Result on 2026-12-09: without the bank 0/12, with the bank 7/12 (+7, none lost). The five
+remaining misses come from the 3B model ignoring or distorting the passages, not from the
+grading. The result shows that the bank helps, not how much a larger model would gain.
+This check needs live services and is not part of `run_evals.py`.
+
+## Offline tests for the knowledge bank
+
+`kb_evals.py` (run by `run_evals.py`, no service needed) checks that the 12 cases are sound,
+that the grader accepts the correct form and rejects the wrong one, the indexer helpers, that
+the `aix-knowledge-base` skill stays optional, and that the repository leaks nothing
+confidential: no private IP address, key or instance UUID, no internal IBM source, no PDF
+tracked by git, only `www.ibm.com` and `localhost` as hosts in the downloader, and short
+reference chapters. Two PDF-splitting tests are skipped unless `pypdf` is installed
+(`pip install pypdf`).
+
 ## Live validation on PowerVS (2026-11-05)
 
 Inventory of `aix-oracle01` (AIX 7.3 TL4 SP2, POWER10, S1022) with `ibmcloud pi instance get`

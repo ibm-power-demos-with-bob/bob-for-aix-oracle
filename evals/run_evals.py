@@ -25,6 +25,15 @@ from scenario_evals import (  # noqa: E402,F401
     TestScenarioStructure,
 )
 
+# Offline tests of the knowledge-bank tooling and the no-confidential-leak guard (kb_evals.py).
+from kb_evals import (  # noqa: E402,F401
+    TestKbCaseGrading,
+    TestKbCasesAreSound,
+    TestKbIndexerHelpers,
+    TestKbSkillIsOptional,
+    TestNoConfidentialLeak,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / ".agents" / "skills"
 BOB_RULES = ROOT / ".bob"

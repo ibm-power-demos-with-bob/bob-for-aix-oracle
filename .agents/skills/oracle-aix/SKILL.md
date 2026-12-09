@@ -398,6 +398,9 @@ pre-flight check (or a one-line reminder that it was done), then:
    `<tool> -help`, My Oracle Support, or IBM Support note
    [6825029](https://www.ibm.com/support/pages/node/6825029).
 3. Recommend testing in a non-production environment.
+4. Optional: if the `aix-knowledge-base` skill is installed and its Hindsight bank is
+   running, query it for AIX commands, tunables and Oracle-on-AIX settings you are not
+   sure of. If it is not running, carry on without it and verify on the system instead.
 
 ---
 

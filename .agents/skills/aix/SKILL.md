@@ -378,6 +378,10 @@ command -options arguments
 When you are unsure, state the uncertainty, give the verification command
 (`man`, `-h`, `-L`, `smitty -x`), and recommend a non-production test.
 
+Optional: if the `aix-knowledge-base` skill is installed and its Hindsight bank is
+running, query it for any flag or tunable you are not sure of before writing the command.
+If it is not running, carry on without it and verify on the system instead.
+
 ---
 
 ## Documentation References
