@@ -49,6 +49,31 @@ To install the Oracle `db` skill content without Bob, run the bash or PowerShell
 [`.bob/commands/oracle-aix-setup.md`](.bob/commands/oracle-aix-setup.md) from inside the
 repository.
 
+### Add a knowledge base (optional)
+
+You can ground Bob's AIX commands, flags, and tunables in a local knowledge base instead of
+model memory. The optional [`aix-knowledge-base`](.agents/skills/aix-knowledge-base/SKILL.md)
+skill uses a local [Hindsight](https://github.com/vectorize-io/hindsight) bank (`aix-docs`)
+that holds curated AIX 7.3 notes, this repository's skills and recipes, and, optionally, the
+public AIX 7.3 PDF manuals. Embeddings and search run locally and need no LLM key. Nothing
+else in the repository depends on it, and public documentation is the only thing to index.
+
+Paste this prompt into Bob to set it up:
+
+```text
+Set up the optional AIX knowledge base using the aix-knowledge-base skill:
+1. Start Hindsight with Podman in WSL (text embeddings provider) and wait until it is ready.
+2. Run scripts/index_aix_knowledge.py to create and fill the aix-docs bank (notes and
+   repository content only; ask me before downloading the AIX PDFs with --pdfs).
+3. Check the bank health (ready_count equals document_count, failed_count is 0).
+4. Register the hindsight-aix-docs MCP server in .bob/mcp.json.
+5. Prove it works with: python3 scripts/query_aix_kb.py "how to re-enable a failed MPIO path"
+From now on, query the bank before giving any AIX command or tunable you are not sure of.
+```
+
+Once it runs, Bob queries the bank before emitting uncertain commands. If Hindsight is not
+running, Bob says the answer is not grounded and verifies on the system (`man`, `vmo -L`).
+
 ---
 
 ## Bob Modes
