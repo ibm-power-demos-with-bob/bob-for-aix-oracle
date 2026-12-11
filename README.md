@@ -209,6 +209,12 @@ redistribute. Link to the MOS note instead.
 
 ---
 
+## Acknowledgements
+
+Special thanks to Frédéric Dubois for his valuable help and contributions to this project.
+
+---
+
 ## License
 
 See [LICENSE](LICENSE).
